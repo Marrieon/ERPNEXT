@@ -1,0 +1,149 @@
+"Item Group Name","Parent Item Group","Is Group"
+"All Item Groups","",1
+"Products","All Item Groups",0
+"Raw Material","All Item Groups",1
+"Services","All Item Groups",0
+"Sub Assemblies","All Item Groups",0
+"Consumable","All Item Groups",1
+"Furniture","All Item Groups",0
+"Fixed Assets","All Item Groups",0
+"Computers","All Item Groups",0
+"Membrane","All Item Groups",0
+"WATER PURIFIER","All Item Groups",0
+"WATER TREATMENT","All Item Groups",1
+"FILTER BAGS","WATER TREATMENT",0
+"UV Units","WATER TREATMENT",1
+"STERILIZERS","UV Units",0
+"DOSING PUMPS","WATER TREATMENT",0
+"WTE -Parts","WATER TREATMENT",0
+"RO PLANTS","WATER TREATMENT",0
+"WT- CONSUMABLE","WATER TREATMENT",1
+"NRW-BLOCK","WT- CONSUMABLE",0
+"NRW-GRANULAR","WT- CONSUMABLE",0
+"NRW-SPUN","WT- CONSUMABLE",0
+"NRW- WOUND CARTRIDGES","WT- CONSUMABLE",1
+"NRW-CARTRIDGE OT","WT- CONSUMABLE",0
+"NRW-PLEATED","WT- CONSUMABLE",0
+"MEMBRANES","WT- CONSUMABLE",0
+"CATRIDGES","WT- CONSUMABLE",0
+"Spuns","WT- CONSUMABLE",0
+"Fixtures & Fittings","WT- CONSUMABLE",0
+"Wt-Pure Water","WT- CONSUMABLE",0
+"WT-PURE WATER PLANT","WT- CONSUMABLE",0
+"SOFTENER UNIT","WT- CONSUMABLE",0
+"Wt-Gpt","WT- CONSUMABLE",0
+"WT-SERVICE","WT- CONSUMABLE",0
+"UFS","WATER TREATMENT",0
+"BLOWER","WATER TREATMENT",0
+"Water Metrs","Metering",1
+"WATER METER","Water Metrs",0
+"BOREHOLE-PARTS","SUBMERSIBLE",0
+"SOLAR ITEMS","WATER TREATMENT",0
+"CHEMICALS","WATER TREATMENT",0
+"Solutions","WATER TREATMENT",0
+"WT-RO UNIT","WATER TREATMENT",0
+"WT-PLANT'S","WATER TREATMENT",1
+"UF","WT-PLANT'S",0
+"Wt-Chemicals","WATER TREATMENT",1
+"Metering","All Item Groups",1
+"WTE- PARTS","Metering",1
+"HOUSING FOR FILTER","WTE- PARTS",0
+"OTHER ACCESSORIES","WTE- PARTS",0
+"PRESSURE GAUGES","WTE- PARTS",0
+"MPVS","WTE- PARTS",0
+"RO CONTROL PANELS","WTE- PARTS",0
+"FLOW METERS","WTE- PARTS",0
+"FRP TANKS","WTE- PARTS",0
+"MIN RO COMPONENTS","WTE- PARTS",0
+"NEEDLE VALVES","WTE- PARTS",0
+"SOLENOIDS","WTE- PARTS",0
+"PU FITTINGS","WTE- PARTS",0
+"P.U FOOD PIPES","WTE- PARTS",0
+"MEMBRANE VESSELS AND ACCESSORIES","WTE- PARTS",0
+"MICROFILTERS","WTE- PARTS",0
+"BRINE TANK.","WTE- PARTS",0
+"WATER PUMPING","All Item Groups",1
+"SURFACE PUMPS","WATER PUMPING",0
+"SUBMERSIBLE","WATER PUMPING",1
+"POOL PUMP","WATER PUMPING",0
+"SURFACE","WATER PUMPING",1
+"LOWARA","SURFACE",0
+"PUMPS","SURFACE",0
+"PUMPS-BLOWER","PUMPS",1
+"BOREHOLE-","WATER PUMPING",1
+"CONTROLLER BOXES","BOREHOLE-",0
+"FITTINGS","All Item Groups",1
+"PVC FITTINGS","FITTINGS",0
+"Pipe C/E 25mm","FITTINGS",1
+"wt-PPR Fittings","FITTINGS",0
+"NRW-CARTRIDGES","All Item Groups",1
+"FILTERS","NRW-CARTRIDGES",1
+"filterss","NRW-CARTRIDGES",1
+"BLOWERS","All Item Groups",0
+"Dosing pump","All Item Groups",0
+"Controllers","All Item Groups",1
+"Service and maintenance","All Item Groups",1
+"Water Analysis","Service and maintenance",0
+"Office Consumables","All Item Groups",0
+"SWITCHES","All Item Groups",0
+"PRESSURE SWITCHES","SWITCHES",0
+"PROJECTS CONSUMABLES","All Item Groups",0
+"Project Consumables","All Item Groups",0
+"Office shopping","All Item Groups",1
+"Legal fees","All Item Groups",0
+"wt-Cables","All Item Groups",0
+"PIPES","All Item Groups",0
+"Office expenses","All Item Groups",1
+"OFFICE EQUIPMENT","Office expenses",0
+"Non Stock","All Item Groups",0
+"Transport","All Item Groups",0
+"WT-PLANTS","All Item Groups",0
+"Wt-Uf Units","All Item Groups",0
+"Wt-Gi Fittings","All Item Groups",0
+"Wt-Solutions","All Item Groups",1
+"Wt-Softener Unit","Wt-Solutions",1
+"Wt-Parts","All Item Groups",1
+"Wt-Solenoids","Wt-Parts",1
+"Wt-Flow Meters","Wt-Parts",1
+"Wt-Mpvs","Wt-Parts",1
+"Wt-Filter Housings","Wt-Parts",1
+"Wt-Purifier Accessories","Wt-Parts",1
+"Wt-Frp Tanks","Wt-Parts",1
+"Wt-Pressure Switch","Wt-Parts",1
+"Wt-Pump Accessories","Wt-Parts",1
+"Wt-Solar Items","Wt-Parts",1
+"Wt-Ph Meter","Wt-Parts",1
+"Wt-Pressure Gauge","Wt-Parts",1
+"Wt-Vessels Accessories","Wt-Parts",1
+"Wt-Frp Tank Accessories","Wt-Parts",1
+"Wt-Ro Machines Accessories","Wt-Parts",1
+"Wt-Chemical Tanks","Wt-Parts",1
+"Wt-Filter Housing Accessories","Wt-Parts",1
+"Wt-Membranes Accessories","Wt-Parts",1
+"Wt-Microfilters","Wt-Parts",1
+"Wt-Brine Tanks","Wt-Parts",1
+"Wt-Pressure Tanks","Wt-Parts",1
+"Pvc F/adaptor 63mm","Wt-Parts",0
+"Wt-Plants &Equipments","All Item Groups",1
+"Wt-Purifiers","Wt-Plants &Equipments",1
+"Wt-Vessels","Wt-Plants &Equipments",1
+"Wt-Pumps","Wt-Plants &Equipments",1
+"Wt-Ro Machines","Wt-Plants &Equipments",1
+"Wt-Water Meters","Wt-Plants &Equipments",1
+"Wt-Smart Water Meters","Wt-Water Meters",1
+"Wt-Smart Water Meter Accessories","Wt-Water Meters",1
+"Wt-Pool Accessories","Wt-Plants &Equipments",1
+"Wt-Blowers","Wt-Plants &Equipments",1
+"Wt-Fittings And Accessories","All Item Groups",1
+"Wt-Pu Fittings And Pipes","Wt-Fittings And Accessories",1
+"Wt-Pvc Fittings And Pipes","Wt-Fittings And Accessories",1
+"Wt-Borehole Accessories","Wt-Fittings And Accessories",1
+"Wt-Consumables","All Item Groups",1
+"Wt-Sterilizer","Wt-Consumables",1
+"Wt-Filters And Catridges","Wt-Consumables",1
+"Wt-Membranes","Wt-Consumables",1
+"Wt-Services","All Item Groups",1
+"Wt-Project Consumable","All Item Groups",1
+"Wt-Office Consumables","All Item Groups",1
+"Non Stock Item","All Item Groups",1
+"MOTOR VEHICLE","All Item Groups",0

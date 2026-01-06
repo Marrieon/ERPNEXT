@@ -1,0 +1,10 @@
+2025-12-17 16:46:56,096 WARNING database DDL Query made to DB:
+ALTER TABLE `tabEmployee` ADD COLUMN `employment_type` varchar(140), ADD COLUMN `grade` varchar(140), ADD COLUMN `job_applicant` varchar(140), ADD COLUMN `default_shift` varchar(140), ADD COLUMN `expense_approver` varchar(140), ADD COLUMN `leave_approver` varchar(140), ADD COLUMN `shift_request_approver` varchar(140), ADD COLUMN `payroll_cost_center` varchar(140), ADD COLUMN `health_insurance_provider` varchar(140), ADD COLUMN `health_insurance_no` varchar(140)
+2025-12-17 16:46:56,126 WARNING database DDL Query made to DB:
+ALTER TABLE `tabProject` ADD COLUMN `total_expense_claim` decimal(21,9) NOT NULL DEFAULT 0.0
+2025-12-18 14:55:50,926 WARNING database DDL Query made to DB:
+DROP DATABASE IF EXISTS `_ef21e74e3e09004c`
+2025-12-18 14:55:50,939 WARNING database DDL Query made to DB:
+DROP USER IF EXISTS '_ef21e74e3e09004c'@'%'
+2025-12-18 14:55:50,957 WARNING database DDL Query made to DB:
+DROP USER IF EXISTS '_ef21e74e3e09004c'@'localhost'

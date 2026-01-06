@@ -1,0 +1,137 @@
+2025-12-24 10:40:02,184 INFO ipython === bench console session ===
+2025-12-24 10:40:02,185 INFO ipython frappe.get_all(
+    "Workspace",
+    filters={"module": "Norwa Performance Center"},
+    fields=["name", "title", "is_hidden"]
+)
+2025-12-24 10:40:02,185 INFO ipython ws = frappe.get_doc({
+    "doctype": "Workspace",
+    "title": "Norwa Performance Center",
+    "module": "Norwa Performance Center",
+    "icon": "chart",
+    "is_hidden": 0,
+    "sequence_id": 20,
+    "content": "[]"
+})
+ws.insert(ignore_permissions=True)
+frappe.db.commit()
+2025-12-24 10:40:02,185 INFO ipython ws = frappe.get_doc({
+    "doctype": "Workspace",
+    "title": "Norwa Performance Center",
+    "module": "Norwa Performance Center",
+    "icon": "chart",
+    "is_hidden": 0,
+    "sequence_id": 20,
+    "content": "[]"
+})
+ws.insert(ignore_permissions=True)
+frappe.db.commit()
+2025-12-24 10:40:02,185 INFO ipython import frappe
+
+ws = frappe.get_doc({
+    "doctype": "Workspace",
+    "name": "norwa_performance_center",
+    "title": "Norwa Performance Center",
+    "module": "Norwa Performance Center",
+    "icon": "chart",
+    "is_hidden": 0,
+    "sequence_id": 20,
+    "content": "[]"
+})
+ws.insert(ignore_permissions=True)
+frappe.db.commit()
+2025-12-24 10:40:02,186 INFO ipython import frappe
+
+ws = frappe.get_doc({
+    "doctype": "workspace",
+    "name": "norwa_performance_center",
+    "title": "Norwa Performance Center",
+    "module": "Norwa Performance Center",
+    "icon": "chart",
+    "is_hidden": 0,
+    "sequence_id": 20,
+    "content": "[]"
+})
+ws.insert(ignore_permissions=True)
+frappe.db.commit()
+2025-12-24 10:40:02,186 INFO ipython import frappe
+
+ws = frappe.get_doc({
+    "doctype": "Workspace",
+    "name": "norwa_performance_center",
+    "title": "Norwa Performance Center",
+    "module": "Norwa Performance Center",
+    "icon": "chart",
+    "is_hidden": 0,
+    "sequence_id": 20,
+    "content": "[]"
+})
+ws.insert(ignore_permissions=True)
+frappe.db.commit()
+2025-12-24 10:40:02,186 INFO ipython === session end ===
+2025-12-24 10:43:48,743 INFO ipython === bench console session ===
+2025-12-24 10:43:48,743 INFO ipython ws = frappe.get_doc({
+    "doctype": "Workspace",
+    "name": "Norwa Performance Center",       # Unique ID
+    "label": "Norwa Performance Center",      # Text in Sidebar
+    "title": "Norwa Performance Center",      # Text at top of page (REQUIRED)
+    "module": "Norwa Performance Center",
+    "icon": "chart",
+    "public": 1,
+    "is_hidden": 0,
+    "sequence_id": 20,
+    "content": "[]"
+})
+ws.insert(ignore_permissions=True)
+frappe.db.commit()
+2025-12-24 10:43:48,744 INFO ipython ws = frappe.get_doc({
+    "doctype": "Workspace",
+    "name": "Norwa Performance Center",       # Unique ID
+    "label": "Norwa Performance Center",      # Text in Sidebar
+    "title": "Norwa Performance Center",      # Text at top of page (REQUIRED)
+    "module": "Norwa Performance Center",
+    "icon": "chart",
+    "public": 1,
+    "is_hidden": 0,
+    "sequence_id": 20,
+    "content": "[]"
+})
+ws.insert(ignore_permissions=True)
+frappe.db.commit()
+2025-12-24 10:43:48,744 INFO ipython === session end ===
+2025-12-24 10:57:48,246 INFO ipython === bench console session ===
+2025-12-24 10:57:48,246 INFO ipython frappe.delete_doc("Workspace", "Norwa Performance Center")
+frappe.db.commit()
+2025-12-24 10:57:48,246 INFO ipython === session end ===
+2025-12-29 16:08:18,385 INFO ipython === bench console session ===
+2025-12-29 16:08:18,385 INFO ipython def find_cycles(doctype, parent_field):
+    rows = frappe.db.get_all(doctype, fields=["name", parent_field])
+    parents = {r.name: getattr(r, parent_field) for r in rows}
+    cycles = []
+    seen = set()
+
+    for name in parents:
+        if name in seen:
+            continue
+        path = []
+        index = {}
+        current = name
+        while current:
+            if current in index:
+                cycle = path[index[current]:] + [current]
+                cycles.append(cycle)
+                break
+            if current in seen:
+                break
+            index[current] = len(path)
+            path.append(current)
+            current = parents.get(current)
+        seen.update(path)
+
+    return cycles
+
+print("Goal cycles:", find_cycles("Goal", "parent_goal"))
+print("KRA cycles:", find_cycles("KRA", "parent_kra"))
+2025-12-29 16:08:18,386 INFO ipython frappe.db.set_value("Goal", "HR-GOAL-2025-0001", "parent_goal", None)
+frappe.db.commit()
+2025-12-29 16:08:18,386 INFO ipython === session end ===
