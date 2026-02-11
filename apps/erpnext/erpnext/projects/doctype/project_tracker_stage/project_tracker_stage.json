@@ -1,0 +1,88 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-01-13 10:05:00",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "stage",
+  "department",
+  "expected_days",
+  "start_date",
+  "end_date",
+  "related_phase",
+  "actual_days",
+  "phase"
+ ],
+ "fields": [
+  {
+   "fieldname": "stage",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Stage",
+   "options": "Project Stage",
+   "reqd": 1
+  },
+  {
+   "fieldname": "department",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Department",
+   "options": "Department",
+   "fetch_from": "stage.department"
+  },
+  {
+   "fieldname": "expected_days",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Expected Days",
+   "fetch_from": "stage.expected_days"
+  },
+  {
+   "fieldname": "start_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Start Date"
+  },
+  {
+   "fieldname": "end_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "End Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "related_phase",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Timeline Phase"
+  },
+  {
+   "fieldname": "actual_days",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Actual Days",
+   "read_only": 1
+  },
+  {
+   "fieldname": "phase",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Phase",
+   "fetch_from": "stage.phase"
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-01-13 12:45:54.283705",
+ "modified_by": "staceymarrion2002@gmail.com",
+ "module": "Projects",
+ "name": "Project Tracker Stage",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

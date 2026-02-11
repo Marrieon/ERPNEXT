@@ -1,0 +1,8 @@
+Metadata-Version: 2.4
+Name: sms_app
+Version: 0.0.1
+Summary: Generic SMS integration app for Frappe/ERPNext
+Author-email: Ronald Ambundo <ronald8@norwaafrica.com>, Stacey Marrion <staceynorwaafrica@gmail.com>
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: frappe>=14.0.0

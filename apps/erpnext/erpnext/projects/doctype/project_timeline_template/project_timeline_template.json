@@ -1,0 +1,65 @@
+{
+ "actions": [],
+ "autoname": "format:{project_category}-{capacity}",
+ "creation": "2026-01-21 12:15:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "project_category",
+  "capacity",
+  "section_break_1",
+  "item"
+ ],
+ "fields": [
+  {
+   "fieldname": "project_category",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Project Category",
+   "options": "Project Category",
+   "reqd": 1
+  },
+  {
+   "fieldname": "capacity",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Capacity",
+   "options": "    \n250-500 LPH\n1000-3000 LPH\n4000-6000 LPH\n6000-10000 LPH\n10000-20000 LPH\nAbove 20000 LPH",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "item",
+   "fieldtype": "Table",
+   "label": "Assembly Timeline",
+   "options": "Project Timeline Template Item"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-01-21 12:15:00",
+ "modified_by": "Administrator",
+ "module": "Projects",
+ "name": "Project Timeline Template",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

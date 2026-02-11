@@ -1,0 +1,31 @@
+# Environment / secrets / runtime
+env/
+logs/
+sites/
+archived/
+tmp_*
+*.log
+*.sqlite
+*.db
+*.sql
+*.sql.gz
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.gz
+__pycache__/
+*.pyc
+*.pyo
+*.swp
+*.swo
+
+# Node
+node_modules/
+dist/
+build/
+
+# OS
+.DS_Store
+Thumbs.db
+*:Zone.Identifier

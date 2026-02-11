@@ -1,0 +1,168 @@
+.strategy-map-tree {
+    padding: 32px;
+    min-height: 80vh;
+    overflow: auto;
+    background-color: #f5f7fb;
+    background-image:
+        linear-gradient(#e5e7eb 1px, transparent 1px),
+        linear-gradient(90deg, #e5e7eb 1px, transparent 1px);
+    background-size: 28px 28px;
+}
+
+#strategy-tree {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    min-width: 100%;
+}
+
+.tree-node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+.tree-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    cursor: pointer;
+}
+
+.tree-circle {
+    display: none;
+}
+
+.tree-pill {
+    min-width: 170px;
+    max-width: 240px;
+    background: #ffffff;
+    border: 1px solid #d8dde6;
+    border-radius: 18px;
+    padding: 10px 12px;
+    box-shadow: 0 10px 18px rgba(15, 23, 42, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    text-align: center;
+}
+
+.tree-title {
+    font-weight: 600;
+    font-size: 12px;
+    color: #1f2937;
+}
+
+.tree-type {
+    font-size: 10px;
+    color: #9ca3af;
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.tree-meta {
+    font-size: 11px;
+    color: #6b7280;
+    margin-top: 6px;
+}
+
+.tree-progress {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+    font-size: 10px;
+    color: #4b5563;
+}
+
+.tree-progress .progress {
+    flex: 1;
+    height: 6px;
+    margin: 0;
+    background: #edf2f7;
+}
+
+.tree-progress .progress-bar {
+    background: linear-gradient(90deg, #22c55e, #3b82f6);
+}
+
+.tree-expand {
+    position: absolute;
+    right: -14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #1f2937;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    box-shadow: 0 6px 12px rgba(15, 23, 42, 0.18);
+}
+
+.tree-children {
+    display: none;
+    gap: 28px;
+    margin-top: 18px;
+    padding-top: 18px;
+    flex-wrap: wrap;
+    justify-content: center;
+    position: relative;
+}
+
+.tree-node.expanded > .tree-children {
+    display: flex;
+}
+
+.tree-connector {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    width: 2px;
+    height: 12px;
+    background: #9ca3af;
+    transform: translateX(-50%);
+}
+
+.tree-node.expanded > .tree-connector {
+    display: block;
+}
+
+.tree-children::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 10%;
+    right: 10%;
+    height: 2px;
+    background: #9ca3af;
+}
+
+.tree-children > .tree-node::before {
+    content: "";
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    width: 2px;
+    height: 18px;
+    background: #9ca3af;
+    transform: translateX(-50%);
+}
+
+.tree-node.node-green .tree-pill { border-top: 4px solid #22c55e; }
+.tree-node.node-blue .tree-pill { border-top: 4px solid #3b82f6; }
+.tree-node.node-yellow .tree-pill { border-top: 4px solid #f59e0b; }
+.tree-node.node-red .tree-pill { border-top: 4px solid #ef4444; }
+
+.tree-node.type-company .tree-pill { border-left: 4px solid #1d4ed8; }
+.tree-node.type-department .tree-pill { border-left: 4px solid #0f766e; }
+.tree-node.type-employee .tree-pill { border-left: 4px solid #4d7c0f; }
+.tree-node.type-kpa .tree-pill { border-left: 4px solid #4f46e5; }
+.tree-node.type-goal .tree-pill { border-left: 4px solid #0284c7; }
+.tree-node.type-kra .tree-pill { border-left: 4px solid #b45309; }
+.tree-node.type-kpi .tree-pill { border-left: 4px solid #be185d; }

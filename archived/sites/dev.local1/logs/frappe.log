@@ -1,9 +1,0 @@
-2025-12-18 08:08:38,600 ERROR frappe New Exception collected in error log
-Site: dev.local
-Form Dict: {'chart_name': 'Outgoing Salary', 'filters': '[["Salary Slip","docstatus","=","1",false]]', 'refresh': '1', 'time_interval': '', 'timespan': '', 'from_date': '', 'to_date': '', 'heatmap_year': '', 'cmd': 'frappe.desk.doctype.dashboard_chart.dashboard_chart.get'}
-2025-12-18 08:29:00,923 ERROR frappe New Exception collected in error log
-Site: dev.local
-Form Dict: {'chart_name': 'Outgoing Salary', 'filters': '[["Salary Slip","docstatus","=","1",false]]', 'refresh': '1', 'time_interval': '', 'timespan': '', 'from_date': '', 'to_date': '', 'heatmap_year': '', 'cmd': 'frappe.desk.doctype.dashboard_chart.dashboard_chart.get'}
-2025-12-18 09:22:01,034 ERROR frappe New Exception collected in error log
-Site: dev.local
-Form Dict: {'report_name': 'Reorder level Report', 'filters': '{}', 'ignore_prepared_report': 'false', 'are_default_filters': 'true', 'js_filters': '[]', 'cmd': 'frappe.desk.query_report.run'}

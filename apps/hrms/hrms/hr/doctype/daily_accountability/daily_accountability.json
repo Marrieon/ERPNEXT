@@ -1,0 +1,175 @@
+{
+ "actions": [],
+ "autoname": "DA-.YYYY.-.#####",
+ "creation": "2026-01-27 00:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "date",
+  "employee",
+  "employee_name",
+  "department",
+  "column_break_4",
+  "company",
+  "section_break_focus",
+  "goal_focus",
+  "section_break_progress",
+  "progress_cards",
+  "section_break_wrapup",
+  "blockers",
+  "win_of_day"
+ ],
+ "fields": [
+  {
+   "default": "Today",
+   "fieldname": "date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Employee",
+   "options": "Employee",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "employee.employee_name",
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "label": "Employee Name",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "employee.department",
+   "fieldname": "department",
+   "fieldtype": "Link",
+   "label": "Department",
+   "options": "Department",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "employee.company",
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_focus",
+   "fieldtype": "Section Break",
+   "label": "Goal Focus"
+  },
+  {
+   "fieldname": "goal_focus",
+   "fieldtype": "Table",
+   "label": "Goals I Focused On",
+   "options": "Daily Accountability Goal Focus",
+   "description": "Pick the main goal(s) you focused on today."
+  },
+  {
+   "fieldname": "section_break_progress",
+   "fieldtype": "Section Break",
+   "label": "Progress Cards"
+  },
+  {
+   "fieldname": "progress_cards",
+   "fieldtype": "Table",
+   "label": "What I Moved Today",
+   "options": "Daily Accountability Progress Card",
+   "description": "Add a few short updates. Keep it simple."
+  },
+  {
+   "fieldname": "section_break_wrapup",
+   "fieldtype": "Section Break",
+   "label": "Wrap-up"
+  },
+  {
+   "fieldname": "blockers",
+   "fieldtype": "Small Text",
+   "label": "Blockers",
+   "placeholder": "Anything slowing you down?"
+  },
+  {
+   "fieldname": "win_of_day",
+   "fieldtype": "Small Text",
+   "label": "Win of the Day",
+   "placeholder": "Small win counts. What went well?"
+  }
+ ],
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-01-27 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "HR",
+ "name": "Daily Accountability",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "email": 1,
+   "if_owner": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Employee",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HR User",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HR Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "quick_entry": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "employee_name",
+ "track_changes": 1
+}

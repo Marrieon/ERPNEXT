@@ -1,4 +1,0 @@
-frappe
-erpnext
-hrms
-performance_scorecard

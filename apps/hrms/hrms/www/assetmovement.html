@@ -1,0 +1,631 @@
+{% extends "templates/web.html" %}
+
+{% block breadcrumbs %}{% endblock %}
+{% block header %}{% endblock %}
+{% block page_footer %}{% endblock %}
+
+{% block page_content %}
+<div class="amt-page" data-user="{{ current_user }}">
+	<header class="amt-header">
+		<div class="amt-header-top">
+			<div class="amt-header-copy">
+				<span class="amt-brand-title">Asset Movement</span>
+				<h1>Asset Movement Log</h1>
+				<p>Record asset movements and supervisor sign-off in one simple page.</p>
+			</div>
+			<div class="amt-header-actions">
+				<button class="btn btn-primary" id="amt-scroll-body">Start</button>
+			</div>
+		</div>
+	</header>
+
+	<section class="amt-body" id="movement-body">
+		<div class="amt-body-header">
+			<h2>Movement Details</h2>
+			<p>Complete the fields below. Required fields are marked with an asterisk.</p>
+		</div>
+
+		<div class="amt-section">
+			<div class="amt-section-title">Request Details</div>
+			<div class="amt-grid">
+				<div class="amt-field">
+					<label for="request_date">Request Date *</label>
+					<input type="date" id="request_date" />
+				</div>
+				<div class="amt-field">
+					<label for="status">Status *</label>
+					<select id="status">
+						<option value="Pending Supervisor">Pending Supervisor</option>
+						<option value="Approved">Approved</option>
+						<option value="Sent for Repair">Sent for Repair</option>
+						<option value="Returned">Returned</option>
+					</select>
+				</div>
+				<div class="amt-field">
+					<label for="requested_by">Requested By</label>
+					<input type="text" id="requested_by" value="{{ current_user_fullname | e }}" readonly />
+				</div>
+				<div class="amt-field">
+					<label for="purpose">Purpose *</label>
+					<select id="purpose">
+						<option value="">Select</option>
+						<option value="Repair">Repair</option>
+						<option value="Transfer">Transfer</option>
+						<option value="Loan">Loan</option>
+						<option value="Other">Other</option>
+					</select>
+				</div>
+			</div>
+		</div>
+
+		<div class="amt-section">
+			<div class="amt-section-title">Asset Details</div>
+			<div class="amt-grid">
+				<div class="amt-field">
+					<label for="asset">Asset *</label>
+					<input type="text" id="asset" list="asset-list" autocomplete="off" />
+					<datalist id="asset-list"></datalist>
+				</div>
+				<div class="amt-field">
+					<label for="serial_no">Serial Number *</label>
+					<input type="text" id="serial_no" />
+				</div>
+				<div class="amt-field">
+					<label for="asset_name">Asset Name</label>
+					<input type="text" id="asset_name" readonly />
+				</div>
+				<div class="amt-field">
+					<label for="destination">Destination / Vendor</label>
+					<input type="text" id="destination" />
+				</div>
+				<div class="amt-field">
+					<label for="expected_return_date">Expected Return Date</label>
+					<input type="date" id="expected_return_date" />
+				</div>
+			</div>
+		</div>
+
+		<div class="amt-section">
+			<div class="amt-section-title">Notes</div>
+			<div class="amt-grid">
+				<div class="amt-field amt-field-full">
+					<label for="notes">Notes</label>
+					<textarea id="notes" rows="4"></textarea>
+				</div>
+			</div>
+		</div>
+
+		<div class="amt-section">
+			<div class="amt-section-title">Supervisor Approval</div>
+			<div class="amt-grid">
+				<div class="amt-field">
+					<label for="supervisor">Supervisor *</label>
+					<input type="text" id="supervisor" list="supervisor-list" autocomplete="off" />
+					<datalist id="supervisor-list"></datalist>
+				</div>
+				<div class="amt-field amt-field-full">
+					<label>Supervisor Signature *</label>
+					<div class="amt-signature">
+						<canvas id="signature-pad"></canvas>
+						<div class="amt-signature-actions">
+							<button class="btn btn-default btn-sm" id="clear-signature">Clear Signature</button>
+						</div>
+					</div>
+					<div class="amt-signature-hint">Sign with mouse or touch.</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<footer class="amt-footer">
+		<div class="amt-footer-meta">
+			<strong>Asset Movement Compliance</strong>
+			<span>Supervisor signature required before release.</span>
+			<span>All movements are logged and auditable.</span>
+		</div>
+		<div class="amt-footer-actions">
+			<button class="btn btn-default" id="amt-clear">Clear</button>
+			<button class="btn btn-primary" id="amt-submit">Submit Movement</button>
+		</div>
+	</footer>
+
+	<div class="amt-alert" id="amt-alert"></div>
+</div>
+
+<style>
+	@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap");
+
+	:root {
+		--amt-primary: #1e63b8;
+		--amt-primary-dark: #144b8a;
+		--amt-ink: #0b1d31;
+		--amt-muted: #4d6280;
+		--amt-border: #cfe1fb;
+		--amt-surface: #ffffff;
+		--amt-surface-soft: #f6faff;
+		--amt-shadow: 0 18px 36px rgba(14, 43, 76, 0.12);
+	}
+
+	[data-doctype="Web Page"] .page-content-wrapper {
+		font-family: "Manrope", sans-serif;
+		background: linear-gradient(180deg, #eef5ff 0%, #f8fbff 100%);
+	}
+
+	[data-doctype="Web Page"] .page-content-wrapper .container {
+		max-width: 100%;
+		padding-left: clamp(16px, 4vw, 64px);
+		padding-right: clamp(16px, 4vw, 64px);
+	}
+
+	[data-doctype="Web Page"] .page-content-wrapper .container .page_content {
+		max-width: 100%;
+		width: 100%;
+	}
+
+	.amt-page {
+		max-width: 980px;
+		margin: 0 auto;
+		display: flex;
+		flex-direction: column;
+		gap: 20px;
+	}
+
+	.amt-header {
+		background: linear-gradient(135deg, #ffffff 0%, #e6f1ff 100%);
+		border: 1px solid var(--amt-border);
+		border-radius: 20px;
+		padding: 26px;
+		box-shadow: var(--amt-shadow);
+	}
+
+	.amt-body {
+		background: var(--amt-surface);
+		border: 1px solid var(--amt-border);
+		border-radius: 20px;
+		padding: 26px;
+		box-shadow: var(--amt-shadow);
+	}
+
+	.amt-footer {
+		background: #0f2b4c;
+		color: #ffffff;
+		border-radius: 18px;
+		padding: 18px 22px;
+		box-shadow: var(--amt-shadow);
+		border: 1px solid rgba(255, 255, 255, 0.12);
+		display: flex;
+		justify-content: space-between;
+		gap: 16px;
+		flex-wrap: wrap;
+		align-items: center;
+	}
+
+	.amt-header-top {
+		display: flex;
+		justify-content: space-between;
+		align-items: flex-start;
+		gap: 16px;
+		flex-wrap: wrap;
+	}
+
+	.amt-brand-title {
+		font-size: 12px;
+		letter-spacing: 0.2em;
+		text-transform: uppercase;
+		font-weight: 700;
+		color: var(--amt-primary);
+	}
+
+	.amt-header-copy h1 {
+		margin: 8px 0 6px;
+		font-family: "Sora", sans-serif;
+		font-size: 28px;
+		color: var(--amt-ink);
+	}
+
+	.amt-header-copy p {
+		margin: 0;
+		color: var(--amt-muted);
+	}
+
+	.amt-body-header h2 {
+		margin: 0 0 6px;
+		font-family: "Sora", sans-serif;
+		font-size: 20px;
+		color: var(--amt-ink);
+	}
+
+	.amt-body-header p {
+		margin: 0;
+		color: var(--amt-muted);
+	}
+
+	.amt-section {
+		padding-top: 16px;
+		margin-top: 16px;
+		border-top: 1px solid #dbe7fb;
+	}
+
+	.amt-section:first-of-type {
+		border-top: none;
+		margin-top: 0;
+		padding-top: 0;
+	}
+
+	.amt-section-title {
+		font-size: 12px;
+		font-weight: 600;
+		color: var(--amt-ink);
+		margin-bottom: 10px;
+	}
+
+	.amt-grid {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 14px;
+	}
+
+	.amt-field {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+	}
+
+	.amt-field-full {
+		grid-column: 1 / -1;
+	}
+
+	.amt-field label {
+		font-weight: 600;
+		color: var(--amt-ink);
+		font-size: 13px;
+	}
+
+	.amt-field input,
+	.amt-field select,
+	.amt-field textarea {
+		background-color: var(--amt-surface-soft);
+		border: 1px solid #d2e3fb;
+		border-radius: 12px;
+		padding: 10px 12px;
+		font-size: 14px;
+	}
+
+	.amt-field input:focus,
+	.amt-field select:focus,
+	.amt-field textarea:focus {
+		border-color: var(--amt-primary);
+		box-shadow: 0 0 0 3px rgba(30, 99, 184, 0.16);
+		outline: none;
+	}
+
+	.amt-signature {
+		background: #ffffff;
+		border: 1px dashed #bcd3f5;
+		border-radius: 14px;
+		padding: 12px;
+	}
+
+	#signature-pad {
+		width: 100%;
+		height: 140px;
+		background: #f4f8ff;
+		border-radius: 10px;
+		cursor: crosshair;
+		touch-action: none;
+	}
+
+	.amt-signature-actions {
+		margin-top: 8px;
+		display: flex;
+		justify-content: flex-end;
+	}
+
+	.amt-signature-hint {
+		font-size: 12px;
+		color: var(--amt-muted);
+		margin-top: 6px;
+	}
+
+	.amt-footer-meta {
+		font-size: 12px;
+		color: rgba(255, 255, 255, 0.75);
+	}
+
+	.amt-footer-meta strong {
+		color: #ffffff;
+	}
+
+	.amt-footer-actions {
+		display: flex;
+		gap: 12px;
+		align-items: center;
+	}
+
+	.amt-page .btn-primary {
+		background: var(--amt-primary);
+		border-color: var(--amt-primary);
+		box-shadow: 0 10px 18px rgba(30, 99, 184, 0.25);
+	}
+
+	.amt-page .btn-primary:hover,
+	.amt-page .btn-primary:focus {
+		background: var(--amt-primary-dark);
+		border-color: var(--amt-primary-dark);
+	}
+
+	.amt-page .btn-default {
+		background: transparent;
+		border-color: rgba(255, 255, 255, 0.4);
+		color: #ffffff;
+	}
+
+	.amt-body .btn-default {
+		border-color: var(--amt-border);
+		color: var(--amt-ink);
+	}
+
+	.amt-alert {
+		display: none;
+		padding: 12px 16px;
+		border-radius: 12px;
+		font-size: 13px;
+	}
+
+	.amt-alert.is-success {
+		background: #e3f8ec;
+		color: #0c6b3c;
+		border: 1px solid #b7ead0;
+		display: block;
+	}
+
+	.amt-alert.is-error {
+		background: #ffe9e9;
+		color: #912f2f;
+		border: 1px solid #ffc5c5;
+		display: block;
+	}
+
+	@media (max-width: 768px) {
+		.amt-header,
+		.amt-body,
+		.amt-footer {
+			padding: 18px;
+		}
+		.amt-footer {
+			align-items: flex-start;
+		}
+	}
+</style>
+
+<script>
+	frappe.ready(() => {
+		const csrfToken = "{{ csrf_token }}";
+		frappe.csrf_token = csrfToken;
+
+		const alertBox = document.getElementById("amt-alert");
+
+		const showAlert = (message, type) => {
+			if (!alertBox) return;
+			if (!message) {
+				alertBox.textContent = "";
+				alertBox.className = "amt-alert";
+				return;
+			}
+			alertBox.textContent = message;
+			alertBox.className = `amt-alert ${type === "error" ? "is-error" : "is-success"}`;
+		};
+
+		const attachSearch = (inputId, listId, doctype) => {
+			const input = document.getElementById(inputId);
+			const list = document.getElementById(listId);
+			if (!input || !list || !window.frappe) return;
+			let timer = null;
+			input.addEventListener("input", () => {
+				clearTimeout(timer);
+				const txt = input.value.trim();
+				if (txt.length < 2) {
+					list.innerHTML = "";
+					return;
+				}
+				timer = setTimeout(() => {
+					frappe.call({
+						method: "frappe.desk.search.search_link",
+						args: { doctype, txt, page_length: 10 },
+						callback: (r) => {
+							const results = r.results || r.message || [];
+							list.innerHTML = "";
+							results.forEach((row) => {
+								const value = row.value || row.name || row;
+								const label = row.description ? `${value} - ${row.description}` : value;
+								const option = document.createElement("option");
+								option.value = value;
+								option.textContent = label;
+								list.appendChild(option);
+							});
+						},
+					});
+				}, 200);
+			});
+		};
+
+		const fetchAssetDetails = (assetName) => {
+			if (!assetName || !window.frappe) return;
+			frappe.call({
+				method: "frappe.client.get_value",
+				args: {
+					doctype: "Asset",
+					filters: { name: assetName },
+					fieldname: ["asset_name", "serial_no"],
+				},
+				callback: (r) => {
+					if (r.message) {
+						const assetNameField = document.getElementById("asset_name");
+						const serialField = document.getElementById("serial_no");
+						if (assetNameField) assetNameField.value = r.message.asset_name || "";
+						if (serialField && r.message.serial_no) serialField.value = r.message.serial_no;
+					}
+				},
+			});
+		};
+
+		const initSignaturePad = () => {
+			const canvas = document.getElementById("signature-pad");
+			if (!canvas) return { getSignature: () => "" };
+			const ctx = canvas.getContext("2d");
+			let drawing = false;
+			let hasSignature = false;
+
+			const resize = () => {
+				const ratio = window.devicePixelRatio || 1;
+				const rect = canvas.getBoundingClientRect();
+				canvas.width = rect.width * ratio;
+				canvas.height = rect.height * ratio;
+				ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+				ctx.lineWidth = 2;
+				ctx.lineCap = "round";
+				ctx.strokeStyle = "#0e2b4c";
+			};
+
+			const getPoint = (event) => {
+				const rect = canvas.getBoundingClientRect();
+				return {
+					x: event.clientX - rect.left,
+					y: event.clientY - rect.top,
+				};
+			};
+
+			const start = (event) => {
+				drawing = true;
+				hasSignature = true;
+				const point = getPoint(event);
+				ctx.beginPath();
+				ctx.moveTo(point.x, point.y);
+			};
+
+			const draw = (event) => {
+				if (!drawing) return;
+				const point = getPoint(event);
+				ctx.lineTo(point.x, point.y);
+				ctx.stroke();
+			};
+
+			const end = () => {
+				drawing = false;
+				ctx.beginPath();
+			};
+
+			canvas.addEventListener("pointerdown", start);
+			canvas.addEventListener("pointermove", draw);
+			canvas.addEventListener("pointerup", end);
+			canvas.addEventListener("pointerleave", end);
+
+			window.addEventListener("resize", resize);
+			resize();
+
+			return {
+				clear() {
+					ctx.clearRect(0, 0, canvas.width, canvas.height);
+					hasSignature = false;
+				},
+				getSignature() {
+					return hasSignature ? canvas.toDataURL("image/png") : "";
+				},
+			};
+		};
+
+		const collectPayload = (signatureData) => ({
+			request_date: document.getElementById("request_date").value,
+			status: document.getElementById("status").value,
+			purpose: document.getElementById("purpose").value,
+			asset: document.getElementById("asset").value,
+			serial_no: document.getElementById("serial_no").value,
+			asset_name: document.getElementById("asset_name").value,
+			destination: document.getElementById("destination").value,
+			expected_return_date: document.getElementById("expected_return_date").value,
+			notes: document.getElementById("notes").value,
+			supervisor: document.getElementById("supervisor").value,
+			supervisor_signature: signatureData,
+		});
+
+		const submitMovement = (signatureData) => {
+			if (!window.frappe) return;
+			frappe.call({
+				method:
+					"hrms.hr.doctype.asset_movement_request.asset_movement_request.create_movement_request",
+				args: { data: collectPayload(signatureData) },
+				freeze: true,
+				callback: (r) => {
+					if (r.message && r.message.name) {
+						showAlert(`Movement submitted: ${r.message.name}`, "success");
+						updateMetrics();
+					}
+				},
+				error: (err) => {
+					const message =
+						(err && err.message) || "Unable to submit movement. Please check the form.";
+					showAlert(message, "error");
+				},
+			});
+		};
+
+		const clearFields = (signaturePad) => {
+			document.querySelectorAll(".amt-body input, .amt-body textarea, .amt-body select").forEach(
+				(field) => {
+					if (field.id === "requested_by") return;
+					if (field.tagName === "SELECT") {
+						field.selectedIndex = 0;
+					} else {
+						field.value = "";
+					}
+				},
+			);
+			signaturePad.clear();
+			const today = new Date().toISOString().slice(0, 10);
+			const requestDate = document.getElementById("request_date");
+			if (requestDate) requestDate.value = today;
+			const statusField = document.getElementById("status");
+			if (statusField) statusField.value = "Pending Supervisor";
+		};
+
+		document.getElementById("asset").addEventListener("blur", (event) => {
+			fetchAssetDetails(event.target.value);
+		});
+
+		attachSearch("asset", "asset-list", "Asset");
+		attachSearch("supervisor", "supervisor-list", "User");
+
+		const signaturePad = initSignaturePad();
+		const clearSignature = document.getElementById("clear-signature");
+		if (clearSignature) {
+			clearSignature.addEventListener("click", (event) => {
+				event.preventDefault();
+				signaturePad.clear();
+			});
+		}
+
+		document.getElementById("amt-submit").addEventListener("click", () => {
+			showAlert("", "success");
+			submitMovement(signaturePad.getSignature());
+		});
+
+		document.getElementById("amt-clear").addEventListener("click", () => {
+			clearFields(signaturePad);
+		});
+
+		const scrollButton = document.getElementById("amt-scroll-body");
+		if (scrollButton) {
+			scrollButton.addEventListener("click", () => {
+				const body = document.getElementById("movement-body");
+				if (body) body.scrollIntoView({ behavior: "smooth" });
+			});
+		}
+
+		const today = new Date().toISOString().slice(0, 10);
+		const requestDate = document.getElementById("request_date");
+		if (requestDate) requestDate.value = today;
+		const statusField = document.getElementById("status");
+		if (statusField) statusField.value = "Pending Supervisor";
+	});
+</script>
+{% endblock %}

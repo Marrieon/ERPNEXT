@@ -1,0 +1,135 @@
+.strategy-tabs .nav-link {
+    color: #4a5568;
+    font-weight: 500;
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: 10px 20px;
+}
+
+.strategy-tabs .nav-link.active {
+    color: #3182ce;
+    border-bottom: 2px solid #3182ce;
+    background: none;
+}
+
+.strategy-tabs .nav-link:hover {
+    color: #3182ce;
+}
+
+.strategy-actions {
+    display: flex;
+    align-items: center;
+}
+
+.strategy-table .clickable-goal {
+    font-weight: 600;
+    cursor: pointer;
+    color: #2b6cb0;
+}
+
+.strategy-table .clickable-goal:hover {
+    text-decoration: underline;
+}
+
+.kra-item {
+    margin-bottom: 6px;
+    padding-bottom: 6px;
+    border-bottom: 1px dashed #e2e8f0;
+    cursor: pointer;
+}
+
+.kra-item:last-child {
+    border-bottom: none;
+}
+
+.kra-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.kpi-list {
+    margin-top: 6px;
+    padding-left: 10px;
+    border-left: 2px solid #e2e8f0;
+}
+
+.kpi-item {
+    display: flex;
+    flex-direction: column;
+    font-size: 12px;
+    color: #4a5568;
+    padding: 2px 0;
+    cursor: pointer;
+}
+
+.kpi-item:hover {
+    color: #2d3748;
+}
+
+.kpi-title {
+    font-weight: 600;
+    color: #2d3748;
+}
+
+.kpi-meta {
+    color: #718096;
+}
+
+.kpi-meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.btn-update-kpi {
+    padding: 2px 8px;
+}
+
+.goal-progress-wrap .progress-label {
+    font-weight: 600;
+}
+
+.kpa-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.status-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.status-bar-track {
+    position: relative;
+    flex: 1;
+    height: 6px;
+    background: #e9ecef;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.status-bar-fill {
+    height: 100%;
+    background: #4e7ac7;
+    border-radius: 999px;
+}
+
+.status-bar-label {
+    font-size: 11px;
+    color: #6b7280;
+    min-width: 40px;
+    text-align: right;
+}
+
+.goal-status .status-bar-fill {
+    background: #2b9a66;
+}
+
+.kra-status-bar .progress-bar {
+    background: #f0ad4e;
+}
